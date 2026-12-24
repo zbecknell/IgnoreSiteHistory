@@ -2,6 +2,8 @@
 
 A local-only WebExtension for Zen and Firefox desktop (Firefox 140 or later). It removes matching HTTP and HTTPS visits from history. Cookies, local storage, bookmarks, open tabs and recently closed tabs are left alone.
 
+![Toolbar popup offering to ignore news.example.com or all of example.com](screenshots/01-choose.png)
+
 ## Try it
 
 Open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on**, then select `dist/manifest.json` or the built ZIP. Pin the extension from the extensions menu. Temporary installation ends on restart. The package is unsigned. For permanent installation on standard Firefox, use Mozilla's signing process.
@@ -13,6 +15,14 @@ Open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on**, 
 - For example, ignore `*.example.com`, then allow `work.example.com` to keep visits to that host. Choose **Include subdomains** on the allow rule to also keep visits to its children. The longest matching hostname wins. Exact rules win ties.
 - Each new or edited ignore rule prompts you to keep or clear matching history. Clearing also respects allow exceptions. Deletion is permanent. Removing a rule does not restore history.
 - **Enabled** pauses or resumes automatic deletion globally. You can still clear history manually while paused.
+
+## Screenshots
+
+Select an image to view it at full size.
+
+| Site rules | Exceptions in dark mode | History cleanup |
+| --- | --- | --- |
+| [![Settings that ignore example.com but allow work.example.com](screenshots/02-rules.png)](screenshots/02-rules.png) | [![Dark toolbar popup offering to allow work.example.com](screenshots/03-exceptions.png)](screenshots/03-exceptions.png) | [![Confirmation prompt offering to keep or clear earlier visits](screenshots/04-cleanup.png)](screenshots/04-cleanup.png) |
 
 ## Privacy and limitations
 
