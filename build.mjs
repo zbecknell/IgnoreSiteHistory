@@ -31,6 +31,7 @@ writeFileSync("IgnoreSiteHistory.zip", zipSync(files));
 const sources = [
   "LICENSE",
   "README.md",
+  "MAINTAINING.md",
   "PRIVACY.md",
   "package.json",
   "package-lock.json",

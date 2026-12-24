@@ -6,7 +6,9 @@
     "test": "vitest run",
     "build": "tsc && node build.mjs",
     "lint": "web-ext lint -s dist",
-    "smoke": "node tests/smoke.mjs"
+    "smoke": "node tests/smoke.mjs",
+    "format:check": "prettier --check --end-of-line auto src tests public build.mjs tsconfig.json package.json",
+    "verify": "npm run format:check && npm test && npm run build && npm run lint && npm run smoke"
   },
   "keywords": [],
   "author": "zbecknell",

@@ -1,12 +1,16 @@
 # Ignore Site History
 
+[![CI](https://github.com/zbecknell/IgnoreSiteHistory/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/zbecknell/IgnoreSiteHistory/actions/workflows/ci.yml)
+[![Latest GitHub release](https://img.shields.io/github/v/release/zbecknell/IgnoreSiteHistory)](https://github.com/zbecknell/IgnoreSiteHistory/releases/latest)
+[![License MIT](https://img.shields.io/badge/license-MIT-096456)](LICENSE)
+
 A local-only WebExtension for Zen and Firefox desktop (Firefox 140 or later). It removes matching HTTP and HTTPS visits from history. Cookies, local storage, bookmarks, open tabs and recently closed tabs are left alone.
 
 ![Toolbar popup offering to ignore news.example.com or all of example.com](screenshots/01-choose.png)
 
 ## Try it
 
-Open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on**, then select `dist/manifest.json` or the built ZIP. Pin the extension from the extensions menu. Temporary installation ends on restart. The package is unsigned. For permanent installation on standard Firefox, use Mozilla's signing process.
+Download `IgnoreSiteHistory.zip` from the [latest GitHub release](https://github.com/zbecknell/IgnoreSiteHistory/releases/latest). Open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on**, then select the ZIP. Pin the extension from the extensions menu. GitHub builds are unsigned and temporary installation ends on restart. Mozilla distributes signed versions separately.
 
 ## Rules
 
@@ -31,6 +35,8 @@ Firefox records a visit before the extension can delete it. It might appear brie
 The history permission lets the extension observe visits and remove entries. Tabs access supplies hostnames for the popup and per-tab badge. Local extension storage holds rules and settings only. There is no telemetry, remote service, browsing log or rule sync.
 
 ## Development
+
+Start with [the maintenance and release guide](MAINTAINING.md) for the project layout, checks, dependency updates, versioning, GitHub releases and manual Mozilla submission.
 
 ### Reproduce the Mozilla submission
 
