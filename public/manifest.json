@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Ignore Site History",
+  "version": "1.0.0",
+  "description": "Remove visits to selected sites from history while keeping cookies and site storage.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "ignore-site-history@local.invalid",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  },
+  "permissions": ["history", "storage", "tabs"],
+  "background": { "scripts": ["background.js"] },
+  "icons": { "48": "icon.svg", "96": "icon.svg" },
+  "action": { "default_popup": "popup.html", "default_icon": "icon.svg" },
+  "options_ui": { "page": "options.html", "open_in_tab": true }
+}

@@ -1,0 +1,36 @@
+{
+  "name": "ignoresitehistory",
+  "version": "1.0.0",
+  "description": "Remove selected sites from browsing history while keeping cookies and site storage.",
+  "scripts": {
+    "test": "vitest run",
+    "build": "tsc && node build.mjs",
+    "lint": "web-ext lint -s dist",
+    "smoke": "node tests/smoke.mjs"
+  },
+  "keywords": [],
+  "author": "zbecknell",
+  "type": "module",
+  "dependencies": {
+    "tldts": "^7.6.10"
+  },
+  "devDependencies": {
+    "@types/firefox-webext-browser": "^143.0.1",
+    "@types/node": "^26.6.12",
+    "fflate": "^0.8.4",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "web-ext": "^10.10.0"
+  },
+  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zbecknell/IgnoreSiteHistory.git"
+  },
+  "bugs": {
+    "url": "https://github.com/zbecknell/IgnoreSiteHistory/issues"
+  }
+}

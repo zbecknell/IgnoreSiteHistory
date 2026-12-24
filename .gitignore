@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.zip
+*.log
+web-ext-artifacts/
+*.xpi
+.playwright-cli/
+.env
+.env.*
+*.pem
+*.key

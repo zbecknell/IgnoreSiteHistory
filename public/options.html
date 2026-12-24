@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Ignore Site History</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="ui.js"></script>
+  </head>
+  <body class="options">
+    <main>
+      <header>
+        <img src="icon.svg" width="32" height="32" alt="" /><strong
+          >Ignore Site History</strong
+        ><label><input type="checkbox" id="enabled" /> Enabled</label>
+      </header>
+      <p id="notice" role="status" hidden></p>
+      <section id="prompt" hidden>
+        <h2>Clear existing history?</h2>
+        <p id="detail"></p>
+        <div id="choices"></div>
+      </section>
+      <div id="content">
+        <h1>Site rules</h1>
+        <p>
+          Ignored visits are removed from history. Cookies, site storage and
+          recently closed tabs stay intact.
+        </p>
+        <form>
+          <label
+            >Site<input
+              id="site"
+              type="text"
+              required
+              placeholder="example.com or *.example.com"
+              autocomplete="off"
+          /></label>
+          <label
+            >Scope<select id="scope">
+              <option>Exact host</option>
+              <option>Include subdomains</option>
+            </select></label
+          >
+          <label
+            >History<select id="mode">
+              <option>Ignore</option>
+              <option>Allow</option>
+            </select></label
+          >
+          <button class="primary" id="add">Add rule</button
+          ><button type="button" id="cancel" hidden>Cancel</button>
+        </form>
+        <p class="hint">
+          The most specific rule wins. An exact rule takes priority over a
+          wildcard for the same host. Revisiting an ignored URL removes all
+          visits to that URL.
+        </p>
+        <section id="rules"></section>
+        <footer>
+          <label
+            ><input id="indicator" type="checkbox" /> Show a check mark on the
+            toolbar icon for ignored sites</label
+          >
+          <p>Rules are saved on this device only.</p>
+        </footer>
+      </div>
+    </main>
+  </body>
+</html>

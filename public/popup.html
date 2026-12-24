@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Ignore Site History</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="ui.js"></script>
+  </head>
+  <body class="popup">
+    <main>
+      <header>
+        <img src="icon.svg" width="32" height="32" alt="" /><strong
+          >Ignore Site History</strong
+        ><label><input type="checkbox" id="enabled" /> Enabled</label>
+      </header>
+      <p id="notice" role="status" hidden></p>
+      <section id="prompt" hidden>
+        <h2>Clear existing history?</h2>
+        <p id="detail"></p>
+        <div id="choices"></div>
+      </section>
+      <div id="content">
+        <h2 id="host"></h2>
+        <p id="status"></p>
+        <div id="actions"></div>
+        <footer>
+          <button id="manage">Manage sites &amp; settings →</button>
+        </footer>
+      </div>
+    </main>
+  </body>
+</html>

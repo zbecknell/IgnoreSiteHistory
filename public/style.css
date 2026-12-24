@@ -1,0 +1,181 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f5f7f6, #171b1c);
+  --panel: light-dark(white, #222829);
+  --edge: light-dark(#d8e1dd, #394443);
+  --ink: light-dark(#182d29, #edf5f2);
+  --muted: light-dark(#546863, #a8bcb6);
+  --accent: light-dark(#096456, #8de4c7);
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 14px/1.5 system-ui;
+}
+main {
+  max-width: 900px;
+  margin: 5vh auto;
+  padding: 24px;
+}
+.popup main {
+  width: 352px;
+  padding: 18px;
+  margin: 0;
+  background: var(--panel);
+}
+header,
+.row,
+form,
+footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+header {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--edge);
+}
+header label,
+footer p {
+  margin-left: auto;
+}
+h1 {
+  font-size: 30px;
+  margin: 32px 0 0;
+  letter-spacing: -1px;
+}
+h2 {
+  font-size: 19px;
+  line-height: 1.3;
+  margin: 18px 0 6px;
+  overflow-wrap: anywhere;
+}
+p,
+small {
+  color: var(--muted);
+  margin: 6px 0 16px;
+  overflow-wrap: anywhere;
+}
+small {
+  display: block;
+  margin: 2px 0 0;
+  font-weight: 400;
+  font-size: 13px;
+}
+input,
+button,
+select {
+  font: inherit;
+  accent-color: var(--accent);
+  color: inherit;
+}
+button,
+select,
+input[type="text"] {
+  padding: 9px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--edge);
+  background: var(--panel);
+}
+button {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--accent);
+}
+button:hover {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 9%, var(--panel));
+}
+button.primary {
+  background: var(--accent);
+  color: var(--panel);
+}
+button.primary:hover {
+  filter: brightness(1.12);
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.popup button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin-top: 8px;
+}
+footer {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--edge);
+}
+.popup footer button {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+form,
+.row,
+#prompt {
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  padding: 16px;
+  border-radius: 14px;
+  margin: 8px 0;
+}
+form {
+  align-items: end;
+  margin-top: 24px;
+}
+form label {
+  font-size: 13px;
+  font-weight: 600;
+}
+form label:first-child,
+.row strong {
+  flex: 1;
+  min-width: 150px;
+  overflow-wrap: anywhere;
+}
+select,
+input[type="text"] {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  font-weight: 400;
+  font-size: 14px;
+}
+.hint,
+footer {
+  font-size: 13px;
+}
+.row span,
+#notice {
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--accent);
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+.row .allow {
+  color: var(--muted);
+  background: var(--bg);
+}
+#notice {
+  margin: 12px 0;
+}
+#choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.popup #prompt {
+  border: none;
+  padding: 0;
+}
+[hidden] {
+  display: none !important;
+}
