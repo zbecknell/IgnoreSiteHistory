@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+    inputs:
+      tag:
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.tag && format('refs/tags/{0}', inputs.tag) || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.13.0
+          cache: npm
+      - name: Check version numbers
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          $version = (Get-Content public/manifest.json -Raw | ConvertFrom-Json).version
+          $package = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          if ($package -ne $version) { throw "Package $package and manifest $version disagree" }
+          if ($env:TAG -and $env:TAG -cne "v$version") { throw "Expected tag v$version" }
+      - run: npm ci
+      - name: Check formatting
+        run: npm exec -- prettier --check --end-of-line auto src tests public build.mjs tsconfig.json package.json
+      - run: npm test
+      - name: Type-check and package
+        run: npm run build
+      - name: Validate with web-ext
+        run: npm run lint
+      - name: Test in Firefox
+        run: npm run smoke -- "$env:ProgramFiles\Mozilla Firefox\firefox.exe"
+      - name: Pass tested ZIPs to the release job
+        if: inputs.tag != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: extension
+          path: |
+            IgnoreSiteHistory.zip
+            IgnoreSiteHistory-source.zip
+          if-no-files-found: error
+          retention-days: 7
