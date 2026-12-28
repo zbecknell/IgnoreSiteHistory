@@ -6,11 +6,15 @@
 
 A local-only WebExtension for Zen and Firefox desktop (Firefox 140 or later). It removes matching HTTP and HTTPS visits from history. Cookies, local storage, bookmarks, open tabs and recently closed tabs are left alone.
 
+**[Install Ignore Site History for Firefox and Zen](https://addons.mozilla.org/en-US/firefox/addon/ignore-site-history/)** from Mozilla Add-ons.
+
+After installation, pin the extension to your toolbar and open it on a site you want to ignore.
+
 ![Toolbar popup offering to ignore news.example.com or all of example.com](screenshots/01-choose.png)
 
-## Try it
+## Testing an unsigned build
 
-Download `IgnoreSiteHistory.zip` from the [latest GitHub release](https://github.com/zbecknell/IgnoreSiteHistory/releases/latest). Open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on**, then select the ZIP. Pin the extension from the extensions menu. GitHub builds are unsigned and temporary installation ends on restart. Mozilla distributes signed versions separately.
+For development, download `IgnoreSiteHistory.zip` from the [latest GitHub release](https://github.com/zbecknell/IgnoreSiteHistory/releases/latest). Open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on**, then select the ZIP. This temporary installation ends on restart.
 
 ## Rules
 
